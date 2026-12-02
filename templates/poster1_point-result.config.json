@@ -1,0 +1,151 @@
+{
+  "name": "Poster 1 - Point Result",
+  "image": "poster1_point-result.jpg",
+  "size": [
+    2061,
+    2576
+  ],
+  "calibration": "Koordinat diukur dari pratinjau; kalibrasi dengan editor posisi admin sebelum dipakai produksi.",
+  "rows": {
+    "count": 12,
+    "first_center_y": 703,
+    "pitch": 151
+  },
+  "cover_placeholders": "sample_row_background",
+  "columns": [
+    {
+      "field": "rank",
+      "label": "NO",
+      "draw": false
+    },
+    {
+      "field": "captain",
+      "label": "NAMA KAPTEN",
+      "x": 320,
+      "align": "left",
+      "cell": [
+        310,
+        850
+      ],
+      "size": 58,
+      "color": "#F5F7FA"
+    },
+    {
+      "field": "booyah",
+      "label": "BOOYAH",
+      "x": 968,
+      "align": "center",
+      "cell": [
+        860,
+        1082
+      ],
+      "size": 58,
+      "color": "#F5F7FA"
+    },
+    {
+      "field": "total_kill",
+      "label": "KILL",
+      "x": 1200,
+      "align": "center",
+      "cell": [
+        1092,
+        1314
+      ],
+      "size": 58,
+      "color": "#F5F7FA"
+    },
+    {
+      "field": "total_point",
+      "label": "PLACEMENT",
+      "x": 1479,
+      "align": "center",
+      "cell": [
+        1324,
+        1641
+      ],
+      "size": 58,
+      "color": "#F5F7FA",
+      "header_override": {
+        "text": "TOTAL POINT",
+        "y": 562,
+        "cell": [
+          1324,
+          1641
+        ],
+        "h": 70,
+        "size": 34,
+        "color": "#B8C4D9"
+      }
+    },
+    {
+      "field": "rank",
+      "label": "JUARA",
+      "x": 1818,
+      "align": "center",
+      "cell": [
+        1651,
+        1990
+      ],
+      "size": 58,
+      "color": "#F5F7FA",
+      "row_colors": {
+        "1": "#F5BD4F",
+        "3": "#F58A3A"
+      }
+    }
+  ],
+  "logo": {
+    "x": 1432,
+    "y": 145,
+    "w": 560,
+    "h": 95,
+    "cover": [
+      1425,
+      135,
+      2000,
+      245
+    ],
+    "replaceable": true
+  },
+  "social": {
+    "hideable": true,
+    "instagram": {
+      "cell": [
+        715,
+        935
+      ],
+      "x": 723,
+      "y": 2501,
+      "size": 44,
+      "color": "#FFFFFF",
+      "pill": [
+        583,
+        2440,
+        945,
+        2570
+      ]
+    },
+    "tiktok": {
+      "cell": [
+        1064,
+        1290
+      ],
+      "x": 1072,
+      "y": 2497,
+      "size": 44,
+      "color": "#FFFFFF",
+      "pill": [
+        950,
+        2440,
+        1305,
+        2570
+      ]
+    }
+  },
+  "font": {
+    "family": "Barlow Condensed",
+    "weight": 700,
+    "google": "Barlow+Condensed:wght@700"
+  },
+  "empty_text": "-"
+}

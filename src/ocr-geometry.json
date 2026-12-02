@@ -1,0 +1,79 @@
+{
+  "note": "Koordinat relatif terhadap layar 1600x720 (nilai x pecahan lebar, y piksel pada tinggi 720). Perlu diuji ulang untuk resolusi/rasio lain; admin bisa ubah lewat OCR Settings.",
+  "ref": [
+    1600,
+    720
+  ],
+  "blocks": [
+    {
+      "ranks": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "line1_y": 187,
+      "line_gap": 39,
+      "pitch": 94.3,
+      "sides": [
+        {
+          "name": [
+            0.195,
+            0.285
+          ],
+          "kill": [
+            0.283,
+            0.3125
+          ]
+        },
+        {
+          "name": [
+            0.365,
+            0.46
+          ],
+          "kill": [
+            0.4625,
+            0.4875
+          ]
+        }
+      ]
+    },
+    {
+      "ranks": [
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "line1_y": 159,
+      "line_gap": 34,
+      "pitch": 81,
+      "sides": [
+        {
+          "name": [
+            0.57,
+            0.68
+          ],
+          "kill": [
+            0.678,
+            0.7
+          ]
+        },
+        {
+          "name": [
+            0.72,
+            0.81
+          ],
+          "kill": [
+            0.808,
+            0.835
+          ]
+        }
+      ],
+      "clipped_first": true
+    }
+  ]
+}

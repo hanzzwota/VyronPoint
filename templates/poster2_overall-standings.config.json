@@ -1,0 +1,79 @@
+{
+  "name": "Poster 2 - Overall Standings",
+  "image": "poster2_overall-standings.jpg",
+  "size": [
+    736,
+    920
+  ],
+  "calibration": "Koordinat diukur dari pratinjau; kalibrasi dengan editor posisi admin.",
+  "rows": {
+    "count": 12,
+    "first_center_y": 389,
+    "pitch": 40.7
+  },
+  "cover_placeholders": "sample_row_background",
+  "columns": [
+    {
+      "field": "rank",
+      "label": "RANK",
+      "draw": false
+    },
+    {
+      "field": "captain",
+      "label": "TEAM NAME",
+      "x": 183,
+      "align": "left",
+      "cell": [
+        174,
+        341
+      ],
+      "size": 17,
+      "color": "#2A0F3A"
+    },
+    {
+      "field": "placement_point",
+      "label": "PLACE",
+      "x": 385,
+      "align": "center",
+      "cell": [
+        350,
+        423
+      ],
+      "size": 17,
+      "color": "#2A0F3A",
+      "note": "Isi PLACE belum dikonfirmasi user."
+    },
+    {
+      "field": "total_kill",
+      "label": "KILL",
+      "x": 470,
+      "align": "center",
+      "cell": [
+        433,
+        513
+      ],
+      "size": 17,
+      "color": "#2A0F3A"
+    },
+    {
+      "field": "total_point",
+      "label": "POINT",
+      "x": 579,
+      "align": "center",
+      "cell": [
+        523,
+        620
+      ],
+      "size": 17,
+      "color": "#2A0F3A"
+    }
+  ],
+  "logo": null,
+  "social": null,
+  "font": {
+    "family": "Barlow Condensed",
+    "weight": 700,
+    "google": "Barlow+Condensed:wght@700"
+  },
+  "empty_text": "-"
+}
