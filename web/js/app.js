@@ -47,23 +47,50 @@ views.landing = async () => {
 
 views.login = async () => {
   if (me) { location.hash = '#/home'; return; }
-  let reg = false;
-  const draw = () => {
+  let reg = false, verifyEmail = sessionStorage.getItem('vyron_verify_email') || '';
+  const draw = (verify = false) => {
+    if (verify) {
+      app.innerHTML = `<div class="otp-card card">
+        <button class="otp-close" id="back" type="button" aria-label="Tutup">×</button>
+        <div class="otp-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg></div>
+        <div class="otp-heading"><h2>Verifikasi Email</h2><p>Masukkan kode verifikasi 6 digit yang dikirim ke email:<br><span class="otp-email">${esc(verifyEmail)}</span></p></div>
+        <form id="vf" class="stack"><input class="otp-input" name="code" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" placeholder="••••••" aria-label="Kode OTP 6 digit" required autofocus>
+        <button class="btn primary" id="otpBtn">Verifikasi &amp; Masuk</button></form>
+        <button class="otp-resend" id="resend" type="button">Kirim ulang kode</button>
+        <button class="otp-cancel" id="cancel" type="button">Kembali</button></div>`;
+      const leave = () => { sessionStorage.removeItem('vyron_verify_email'); draw(false); };
+      document.getElementById('back').onclick = leave;
+      document.getElementById('cancel').onclick = leave;
+      document.getElementById('resend').onclick = async () => {
+        const r = await sb.auth.resend({ type: 'signup', email: verifyEmail });
+        if (r.error) return toast(r.error.message, true);
+        toast('Kode OTP baru sudah dikirim.');
+      };
+      document.getElementById('vf').onsubmit = async (e) => {
+        e.preventDefault(); const f = new FormData(e.target), code = String(f.get('code')).replace(/\D/g, '');
+        if (code.length !== 6) return toast('Kode harus 6 digit.', true);
+        const r = await sb.auth.verifyOtp({ email: verifyEmail, token: code, type: 'signup' });
+        if (r.error) return toast(r.error.message, true);
+        sessionStorage.removeItem('vyron_verify_email'); location.hash = '#/home';
+      };
+      return;
+    }
     app.innerHTML = `<div class="card stack" style="max-width:420px;margin:2rem auto"><h2>${reg ? 'Daftar' : 'Masuk'}</h2><form id="f" class="stack">
       ${reg ? '<label>Username<input name="u" required minlength="3" autocomplete="username"></label>' : ''}
       <label>Email<input name="e" type="email" required autocomplete="email"></label>
       <label>Password<input name="p" type="password" required minlength="8" autocomplete="${reg ? 'new-password' : 'current-password'}"></label>
       <button class="btn primary">${reg ? 'Buat akun' : 'Masuk'}</button></form>
       <button class="btn" id="sw">${reg ? 'Sudah punya akun? Masuk' : 'Belum punya akun? Daftar'}</button></div>`;
-    document.getElementById('sw').onclick = () => { reg = !reg; draw(); };
+    document.getElementById('sw').onclick = () => { reg = !reg; draw(false); };
     document.getElementById('f').onsubmit = async (e) => {
       e.preventDefault(); const f = new FormData(e.target);
       const r = reg ? await sb.auth.signUp({ email: f.get('e'), password: f.get('p'), options: { data: { username: f.get('u') } } }) : await sb.auth.signInWithPassword({ email: f.get('e'), password: f.get('p') });
       if (r.error) return toast(r.error.message, true);
-      if (reg && !r.data.session) return toast('Akun dibuat. Cek email untuk konfirmasi, lalu masuk.');
+      if (reg && !r.data.session) { verifyEmail = f.get('e'); sessionStorage.setItem('vyron_verify_email', verifyEmail); draw(true); return toast('Kode OTP sudah dikirim ke email.'); }
       location.hash = '#/home';
     };
-  }; draw();
+  };
+  draw(Boolean(verifyEmail));
 };
 
 views.home = async () => {
