@@ -83,10 +83,20 @@ views.login = async () => {
       <button class="btn" id="sw">${reg ? 'Sudah punya akun? Masuk' : 'Belum punya akun? Daftar'}</button></div>`;
     document.getElementById('sw').onclick = () => { reg = !reg; draw(false); };
     document.getElementById('f').onsubmit = async (e) => {
-      e.preventDefault(); const f = new FormData(e.target);
-      const r = reg ? await sb.auth.signUp({ email: f.get('e'), password: f.get('p'), options: { data: { username: f.get('u') } } }) : await sb.auth.signInWithPassword({ email: f.get('e'), password: f.get('p') });
+      e.preventDefault(); const f = new FormData(e.target), email = f.get('e'), password = f.get('p');
+      const r = reg ? await sb.auth.signUp({ email, password, options: { data: { username: f.get('u') } } }) : await sb.auth.signInWithPassword({ email, password });
       if (r.error) return toast(r.error.message, true);
-      if (reg && !r.data.session) { verifyEmail = f.get('e'); sessionStorage.setItem('vyron_verify_email', verifyEmail); draw(true); return toast('Kode OTP sudah dikirim ke email.'); }
+      if (reg && !r.data.session) {
+        const repeated = Array.isArray(r.data.user?.identities) && r.data.user.identities.length === 0;
+        if (repeated) {
+          const login = await sb.auth.signInWithPassword({ email, password });
+          if (!login.error) { location.hash = '#/home'; return; }
+          if (!/not confirmed|email not confirmed/i.test(login.error.message)) return toast('Email ini sudah terdaftar. Gunakan tab Masuk.', true);
+          const resend = await sb.auth.resend({ type: 'signup', email });
+          if (resend.error) return toast(resend.error.message, true);
+        }
+        verifyEmail = email; sessionStorage.setItem('vyron_verify_email', verifyEmail); draw(true); return toast('Kode OTP sudah dikirim ke email.');
+      }
       location.hash = '#/home';
     };
   };
